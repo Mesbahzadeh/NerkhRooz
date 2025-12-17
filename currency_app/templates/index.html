@@ -1,0 +1,424 @@
+{% load num_filters %}
+
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    
+    <!-- عنوان اصلی با کلمات کلیدی -->
+    <title>نرخ روز | قیمت لحظه‌ای دلار، یورو، طلا، سکه و ارزهای دیجیتال | بازار آزاد</title>
+    
+    <!-- متا تگ‌های اصلی SEO -->
+    <meta name="description" content="📈 رصد لحظه‌ای قیمت‌های بازار: دلار، یورو، طلا، سکه، بیت‌کوین، اتریوم و دیگر ارزهای دیجیتال. تحلیل هوشمند بازار با هوش مصنوعی و نمودارهای پیشرفته." />
+    <meta name="keywords" content="قیمت دلار, قیمت یورو, قیمت طلا, قیمت سکه, قیمت بیت کوین, نرخ ارز, بازار آزاد, قیمت لحظه ای, نرخ روز, ارز دیجیتال, قیمت تتر, تحلیل بازار, هوش مصنوعی, مالی, سرمایه گذاری, بورس, بازار سرمایه" />
+    <meta name="author" content="مهران مصباح زاده" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://mesbahzadeh.github.io/Currently_Price/" />
+    
+    <!-- Open Graph برای شبکه‌های اجتماعی -->
+    <meta property="og:title" content="نرخ روز | قیمت لحظه‌ای بازار ارز، طلا و ارز دیجیتال" />
+    <meta property="og:description" content="پلتفرم هوشمند رصد لحظه‌ای بازارهای مالی ایران با تحلیل هوش مصنوعی" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mesbahzadeh.github.io/Currently_Price/" />
+    <meta property="og:image" content="https://mesbahzadeh.github.io/Currently_Price/og-image.png" />
+    <meta property="og:image:alt" content="نرخ روز - تحلیل بازار مالی" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="نرخ روز" />
+    <meta property="og:locale" content="fa_IR" />
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="نرخ روز | قیمت لحظه‌ای بازار ارز، طلا و ارز دیجیتال" />
+    <meta name="twitter:description" content="پلتفرم هوشمند رصد لحظه‌ای بازارهای مالی ایران با تحلیل هوش مصنوعی" />
+    <meta name="twitter:image" content="https://mesbahzadeh.github.io/Currently_Price/og-image.png" />
+    
+    <!-- لینک فونت Vazirmatn (از پروژه اصلی) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استایل‌های اضافی برای loading و غیره (از پروژه اصلی) -->
+    <style>
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-[Vazirmatn] overflow-x-hidden">
+    
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-overlay" style="display: none;">
+      <div class="loading-spinner"></div>
+      <div class="mt-6 text-center" style="color: #1f2937;">
+        <h2 class="text-2xl font-bold mb-2">نرخ روز</h2>
+        <p class="text-lg opacity-90">در حال بارگذاری اطلاعات بازار...</p>
+        <p class="text-sm opacity-75 mt-4">قیمت لحظه‌ای دلار، یورو، طلا، سکه و ارزهای دیجیتال</p>
+      </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+      <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+        <!-- Logo Section -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-tr from-[#004e92] to-blue-500 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gray-800">نرخ روز</h1>
+            <p class="text-[10px] text-gray-500 hidden sm:block">مرجع قیمت‌های لحظه‌ای بازار</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
+          <a href="#" class="hover:text-[#004e92] transition-colors">خانه</a>
+          <a href="#currency" class="hover:text-[#004e92] transition-colors">ارز</a>
+          <a href="#gold" class="hover:text-[#004e92] transition-colors">طلا و سکه</a>
+          <a href="#crypto" class="hover:text-[#004e92] transition-colors">ارز دیجیتال</a>
+        </nav>
+
+        <!-- Login Button -->
+        <div class="hidden md:block">
+           <button class="bg-[#f0f4f8] text-[#004e92] px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#e1e8f0] transition-colors">
+             ورود / عضویت
+           </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-gray-600 p-2" onclick="toggleMenu()">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 py-2 px-4 shadow-lg absolute w-full left-0 hidden">
+        <div class="flex flex-col gap-3 text-sm text-gray-700">
+          <a href="#" class="py-2 border-b border-gray-50">خانه</a>
+          <a href="#currency" class="py-2 border-b border-gray-50">ارز</a>
+          <a href="#gold" class="py-2 border-b border-gray-50">طلا و سکه</a>
+          <a href="#crypto" class="py-2 border-b border-gray-50">ارز دیجیتال</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- AI Insight -->
+        <div class="bg-gradient-to-br from-[#004e92] to-[#000428] rounded-xl shadow-lg text-white p-6 mb-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/4 blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-400/10 rounded-full translate-y-1/3 -translate-x-1/4 blur-2xl"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-yellow-300">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L21.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09L15 18.75l.813-2.846a4.5 4.5 0 0 0 3.09-3.09L21.75 12l-2.846.813" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold">تحلیل هوشمند بازار (AI)</h2>
+              {% if loading %}
+              <span class="animate-pulse text-xs bg-white/20 px-2 py-0.5 rounded">در حال تحلیل...</span>
+              {% endif %}
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-md rounded-lg p-4 border border-white/10 text-sm leading-7 text-gray-100 text-justify font-light">
+              {% if loading %}
+                 <div class="space-y-2">
+                   <div class="h-4 bg-white/10 rounded w-full animate-pulse"></div>
+                   <div class="h-4 bg-white/10 rounded w-5/6 animate-pulse"></div>
+                   <div class="h-4 bg-white/10 rounded w-4/6 animate-pulse"></div>
+                 </div>
+              {% else %}
+                {% for para in analysis.splitlines %}
+                  <p class="mb-2 last:mb-0">{{ para }}</p>
+                {% endfor %}
+              {% endif %}
+            </div>
+            <p class="text-[10px] text-blue-200 mt-2 text-left opacity-70">
+              بررسی اخبار بازار های مالی
+            </p>
+          </div>
+        </div>
+        
+        <!-- Market Sections - سه جدول مجزا -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- جدول 1: ارزها -->
+          <div id="currency" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
+            <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-gray-800 font-bold">
+                <span class="text-[#004e92]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM9 6a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5H9Zm- .75 3.75a.75.75 0 0 1 .75-.75h.75a.75.75 0 0 1 0 1.5h-.75a.75.75 0 0 1-.75-.75ZM9 12a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5H9Zm3.75-5.25a.75.75 0 0 1 .75.75v.75a.75.75 0 0 1-1.5 0v-.75a.75.75 0 0 1 .75-.75Zm.75 3.75a.75.75 0 0 0-.75.75v.75a.75.75 0 0 0 1.5 0v-.75a.75.75 0 0 0-.75-.75Zm-.75 3.75a.75.75 0 0 1 .75-.75v.75a.75.75 0 0 1-1.5 0v-.75a.75.75 0 0 1 .75-.75ZM15 6.75a.75.75 0 0 0-.75-.75h-.75a.75.75 0 0 0 0 1.5h.75a.75.75 0 0 0 .75-.75Zm-.75 3a.75.75 0 0 1 .75-.75h.75a.75.75 0 0 1 0 1.5h-.75a.75.75 0 0 1-.75-.75Zm.75 2.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5H15Z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+                <h2>بازار ارز (آزاد)</h2>
+              </div>
+              <span class="text-[10px] bg-white border border-gray-200 px-2 py-0.5 rounded text-gray-500">بروزرسانی لحظه‌ای</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-right">
+                <thead class="text-xs text-gray-500 bg-gray-50/50 border-b border-gray-100">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">عنوان</th>
+                    <th class="px-4 py-3 font-medium text-left">قیمت (تومان)</th>
+                    <th class="px-4 py-3 font-medium text-center">تغییر (۲۴س)</th>
+                    <th class="px-4 py-3 font-medium text-left hidden sm:table-cell">زمان</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  {% for item in currencies %}
+                  <tr class="hover:bg-gray-50 transition-colors group">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg">{{ item.icon|safe }}</span>
+                        <div class="flex flex-col">
+                          <span class="text-sm font-bold text-gray-700 group-hover:text-[#004e92]">{{ item.title }}</span>
+                          <span class="text-[10px] text-gray-400 font-sans">{{ item.symbol }}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-left">
+                      <span class="text-sm font-bold text-gray-800 tracking-tight">
+                        {{ item.price|format_price }}
+                      </span>
+                      <span class="text-[10px] text-gray-400 mr-1">تومان</span>
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium dir-ltr {% if item.changePercent >= 0 %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+                        <span dir="ltr">{{ item.changePercent|floatformat:2|to_persian_num }}%</span>
+                        <span class="text-[10px]">{% if item.changePercent >= 0 %}▲{% else %}▼{% endif %}</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-left hidden sm:table-cell">
+                      <span class="text-xs text-gray-400">{{ item.updatedAt }}</span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- جدول 2: طلا و سکه -->
+          <div id="gold" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
+            <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-gray-800 font-bold">
+                <span class="text-[#004e92]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                    <path fill-rule="evenodd" d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.122-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+                <h2>طلا و سکه</h2>
+              </div>
+              <span class="text-[10px] bg-white border border-gray-200 px-2 py-0.5 rounded text-gray-500">بروزرسانی لحظه‌ای</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-right">
+                <thead class="text-xs text-gray-500 bg-gray-50/50 border-b border-gray-100">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">عنوان</th>
+                    <th class="px-4 py-3 font-medium text-left">قیمت (تومان)</th>
+                    <th class="px-4 py-3 font-medium text-center">تغییر (۲۴س)</th>
+                    <th class="px-4 py-3 font-medium text-left hidden sm:table-cell">زمان</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  {% for item in gold %}
+                  <tr class="hover:bg-gray-50 transition-colors group">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg">{{ item.icon|safe }}</span>
+                        <div class="flex flex-col">
+                          <span class="text-sm font-bold text-gray-700 group-hover:text-[#004e92]">{{ item.title }}</span>
+                          <span class="text-[10px] text-gray-400 font-sans">{{ item.symbol }}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-left">
+                      <span class="text-sm font-bold text-gray-800 tracking-tight">
+                        {{ item.price|format_price }}
+                      </span>
+                      <span class="text-[10px] text-gray-400 mr-1">تومان</span>
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium dir-ltr {% if item.changePercent >= 0 %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+                        <span dir="ltr">{{ item.changePercent|floatformat:2|to_persian_num }}%</span>
+                        <span class="text-[10px]">{% if item.changePercent >= 0 %}▲{% else %}▼{% endif %}</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-left hidden sm:table-cell">
+                      <span class="text-xs text-gray-400">{{ item.updatedAt }}</span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- جدول 3: ارزهای دیجیتال -->
+          <div id="crypto" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
+            <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-gray-800 font-bold">
+                <span class="text-[#004e92]">💳</span>
+                <h2>ارزهای دیجیتال</h2>
+              </div>
+              <span class="text-[10px] bg-white border border-gray-200 px-2 py-0.5 rounded text-gray-500">بروزرسانی لحظه‌ای</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-right">
+                <thead class="text-xs text-gray-500 bg-gray-50/50 border-b border-gray-100">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">عنوان</th>
+                    <th class="px-4 py-3 font-medium text-left">قیمت (دلار)</th>
+                    <th class="px-4 py-3 font-medium text-center">تغییر (۲۴س)</th>
+                    <th class="px-4 py-3 font-medium text-left hidden sm:table-cell">زمان</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  {% for item in crypto %}
+                  <tr class="hover:bg-gray-50 transition-colors group">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-2">
+                        {% if item.icon and "http" in item.icon %}
+                          <img src="{{ item.icon }}" alt="{{ item.title }}" class="w-6 h-6 rounded-full object-cover" 
+                               onerror="this.src='https://ui-avatars.com/api/?name={{ item.symbol }}&background=004e92&color=fff&size=64';">
+                        {% else %}
+                          <span class="text-lg">{{ item.icon|default:"💳"|safe }}</span>
+                        {% endif %}
+                        <div class="flex flex-col">
+                          <span class="text-sm font-bold text-gray-700 group-hover:text-[#004e92]">{{ item.title }}</span>
+                          <span class="text-[10px] text-gray-400 font-sans">{{ item.symbol }}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-left">
+                      <span class="text-sm font-bold text-gray-800 tracking-tight">
+                        {{ item.price|format_price }}
+                      </span>
+                      <span class="text-[10px] text-gray-400 mr-1">دلار</span>
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium dir-ltr {% if item.changePercent >= 0 %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+                        <span dir="ltr">{{ item.changePercent|floatformat:2|to_persian_num }}%</span>
+                        <span class="text-[10px]">{% if item.changePercent >= 0 %}▲{% else %}▼{% endif %}</span>
+                      </span>
+                    </td>
+                    <td class="px-4 py-3 text-left hidden sm:table-cell">
+                      <span class="text-xs text-gray-400">{{ item.updatedAt }}</span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1e293b] text-gray-300 py-10 mt-12 border-t-4 border-[#004e92]">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <!-- About -->
+          <div>
+            <h3 class="text-white text-lg font-bold mb-4 border-r-4 border-[#004e92] pr-3">درباره نرخ روز</h3>
+            <p class="text-sm leading-7 text-gray-400 text-justify">
+              نرخ روز، با بهره‌گیری از هوش مصنوعی و داده‌های لحظه‌ای، دقیق‌ترین ابزار رصد بازار سرمایه ایران است. ما تلاش می‌کنیم شفافیت را به بازار برگردانیم تا شما بهترین تصمیمات مالی را بگیرید.
+            </p>
+          </div>
+          
+          <!-- Links -->
+          <div>
+            <h3 class="text-white text-lg font-bold mb-4 border-r-4 border-[#004e92] pr-3">لینک‌های مفید</h3>
+            <ul class="text-sm space-y-2">
+              <li>
+                <a href="https://mesbahzadeh.github.io/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors flex items-center gap-2">
+                  <span class="text-blue-500">›</span> وب‌سایت شخصی مهندس مصباح‌زاده
+                </a>
+              </li>
+              <li>
+                <a href="https://mesbahzadeh.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors flex items-center gap-2">
+                  <span class="text-blue-500">›</span> وب‌سایت موسسه آموزشی
+                </a>
+              </li>
+              <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-blue-500">›</span> قوانین و مقررات</a></li>
+              <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-blue-500">›</span> تماس با ما</a></li>
+            </ul>
+          </div>
+          
+          <!-- Profile Card -->
+          <div class="flex items-center gap-3 bg-gray-800/50 p-2 pr-3 rounded-xl border border-white/5 hover:bg-gray-800 transition-colors group shadow-md">
+             <img 
+               src="https://mesbahzadeh.pythonanywhere.com/staticfiles/media/teachers/profile/mehran.jpg" 
+               alt="Mehran Mesbah Zadeh" 
+               class="w-12 h-12 rounded-full border-2 border-[#004e92] group-hover:scale-105 transition-transform object-cover shadow-sm"
+               onerror="this.src='https://ui-avatars.com/api/?name=Mehran+Mesbah&background=004e92&color=fff';"
+             />
+             <div class="flex flex-col">
+               <span class="text-[10px] text-gray-400 mb-0.5">طراحی و توسعه توسط برنامه نویس:</span>
+               <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                 <a href="https://mesbahzadeh.github.io/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-blue-400 transition-colors">
+                   مهران مصباح زاده
+                 </a>
+                 <span class="hidden sm:inline text-gray-600 text-xs">|</span>
+                 <a href="https://mesbahzadeh.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-300 hover:text-blue-100 transition-colors bg-blue-900/30 px-2 py-0.5 rounded-md">
+                   مشاهده موسسه
+                 </a>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        setInterval(() => location.reload(), 30000);  // Refresh every 30s
+    </script>
+</body>
+</html>
